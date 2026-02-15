@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIAS Hub · Level 2 G1</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #f7f5f2;
+  --surface: #ffffff;
+  --border: #e8e4df;
+  --text: #1a1814;
+  --text-2: #6b6560;
+  --text-3: #9d9792;
+  --accent: #2c6e49;
+  --accent-light: #e8f4ed;
+  --accent-2: #c17c1f;
+  --accent-2-light: #fdf3e3;
+  --red: #c0392b;
+  --red-light: #fdecea;
+  --blue: #1e5f8e;
+  --blue-light: #e8f0f7;
+  --purple: #5b3fa5;
+  --purple-light: #f0ecfb;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06);
+  --r: 14px;
+  --r-sm: 8px;
+  --r-full: 999px;
+}
+
+html { scroll-behavior: smooth; font-size: 15px; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(247,245,242,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  height: 60px;
+  display: flex; align-items: center;
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+  gap: 1rem;
+}
+
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--text);
+  flex-shrink: 0;
+}
+
+.nav-logo {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: var(--accent); color: #fff;
+  font-size: 0.65rem; font-weight: 700; line-height: 1.2;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; letter-spacing: 0.02em;
+}
+
+.nav-name { font-size: 0.95rem; font-weight: 700; }
+.nav-sep { width: 1px; height: 20px; background: var(--border); margin: 0 0.5rem; }
+.nav-sub { font-size: 0.78rem; color: var(--text-2); white-space: nowrap; }
+
+.nav-right {
+  margin-right: auto;
+  display: flex; gap: 0.25rem;
+}
+
+.nav-link {
+  padding: 6px 14px; border-radius: var(--r-full);
+  font-size: 0.82rem; font-weight: 600; color: var(--text-2);
+  text-decoration: none; transition: all 0.2s;
+  white-space: nowrap;
+}
+.nav-link:hover { background: var(--border); color: var(--text); }
+
+/* ── HERO ── */
+.hero {
+  padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 4vw, 2.5rem) clamp(2rem, 4vw, 3rem);
+  max-width: 900px; margin: 0 auto;
+}
+
+.hero-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent-light); color: var(--accent);
+  border: 1px solid #b8ddc8; border-radius: var(--r-full);
+  padding: 5px 14px; font-size: 0.77rem; font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.hero-label span {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  0%,100%{opacity:1} 50%{opacity:0.3}
+}
+
+.hero h1 {
+  font-size: clamp(1.9rem, 5vw, 3.4rem);
+  font-weight: 900; line-height: 1.2;
+  letter-spacing: -0.02em; margin-bottom: 1rem;
+}
+
+.hero h1 em {
+  font-style: normal; color: var(--accent);
+  border-bottom: 3px solid var(--accent); padding-bottom: 2px;
+}
+
+.hero-desc {
+  font-size: 1rem; color: var(--text-2);
+  max-width: 520px; margin-bottom: 2rem; line-height: 1.8;
+}
+
+.stats-row {
+  display: flex; gap: clamp(1rem,3vw,2.5rem); flex-wrap: wrap;
+}
+
+.stat-item { text-align: center; }
+.stat-n { font-size: 1.6rem; font-weight: 900; color: var(--accent); line-height: 1; }
+.stat-l { font-size: 0.75rem; color: var(--text-3); margin-top: 2px; }
+
+/* ── MAIN LAYOUT ── */
+.main { max-width: 1100px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem) 4rem; }
+
+/* ── SECTION HEADER ── */
+.sec-hd {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 1.5rem; margin-top: 3rem;
+}
+.sec-hd h2 { font-size: 1.1rem; font-weight: 800; }
+.sec-line { flex: 1; height: 1px; background: var(--border); }
+.sec-tag {
+  font-size: 0.72rem; font-weight: 700; color: var(--text-3);
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+
+/* ── SUBJECTS ── */
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.subj-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.3rem 1.4rem;
+  cursor: pointer;
+  transition: box-shadow 0.25s, transform 0.2s, border-color 0.2s;
+  position: relative; overflow: hidden;
+}
+
+.subj-card::before {
+  content: '';
+  position: absolute; top: 0; right: 0; left: 0;
+  height: 3px;
+  background: var(--c, var(--accent));
+  border-radius: var(--r) var(--r) 0 0;
+}
+
+.subj-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-3px);
+  border-color: transparent;
+}
+
+.subj-top {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.subj-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0;
+  background: var(--ic-bg, var(--accent-light));
+}
+
+.subj-code {
+  font-size: 0.68rem; font-weight: 700; color: var(--text-3);
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--r-full); padding: 3px 10px;
+}
+
+.subj-name { font-size: 1rem; font-weight: 800; margin-bottom: 2px; }
+.subj-en { font-size: 0.75rem; color: var(--text-3); direction: ltr; text-align: right; }
+.subj-dr { font-size: 0.78rem; color: var(--text-2); margin: 0.6rem 0; }
+
+.subj-btns {
+  display: flex; gap: 6px; margin-top: 1rem; flex-wrap: wrap;
+}
+
+.subj-btn {
+  flex: 1; min-width: 80px;
+  padding: 8px 10px; border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--bg); color: var(--text-2);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.78rem; font-weight: 600;
+  cursor: pointer; transition: all 0.18s;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+
+.subj-btn:hover { background: var(--text); color: #fff; border-color: var(--text); }
+.subj-btn.green:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.subj-btn.gold:hover { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
+.subj-btn.blue:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+/* ── SCHEDULE ── */
+.schedule-wrap { overflow-x: auto; }
+
+table.sched {
+  width: 100%; border-collapse: collapse;
+  background: var(--surface); border-radius: var(--r);
+  overflow: hidden; border: 1px solid var(--border);
+  min-width: 700px;
+}
+
+.sched th {
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  padding: 10px 14px; font-size: 0.78rem; font-weight: 700;
+  color: var(--text-2); text-align: center;
+}
+
+.sched td {
+  border: 1px solid var(--border);
+  padding: 10px 12px; font-size: 0.8rem;
+  color: var(--text-2); vertical-align: top;
+  text-align: center; min-width: 80px;
+}
+
+.sched .day {
+  background: var(--bg); font-weight: 800;
+  color: var(--text); white-space: nowrap;
+  text-align: center; padding: 12px 16px;
+}
+
+.sl {
+  display: inline-block; width: 100%;
+  background: var(--accent-light); border: 1px solid #b8ddc8;
+  border-radius: var(--r-sm); padding: 6px 8px;
+  font-size: 0.73rem; color: #1d5235; line-height: 1.5;
+  text-align: right; margin-bottom: 2px;
+}
+
+.sl.gold {
+  background: var(--accent-2-light); border-color: #e8c07a;
+  color: #7a4d0e;
+}
+
+.sl .sl-sub { font-weight: 700; }
+.sl .sl-dr { opacity: 0.75; font-size: 0.68rem; }
+
+/* ── DRAWER / PANEL ── */
+.overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(10,8,6,0.5);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.overlay.open { opacity: 1; pointer-events: all; }
+
+.panel {
+  position: fixed; top: 0; left: 0; bottom: 0; z-index: 201;
+  width: min(520px, 100vw);
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: var(--shadow-lg);
+}
+
+.panel.open { transform: translateX(0); }
+
+.panel-head {
+  display: flex; align-items: center; gap: 12px;
+  padding: 1.2rem 1.4rem; border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.panel-icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; flex-shrink: 0;
+}
+
+.panel-head-info { flex: 1; min-width: 0; }
+.panel-title { font-size: 1rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.panel-sub { font-size: 0.75rem; color: var(--text-3); direction: ltr; }
+
+.panel-close {
+  width: 34px; height: 34px; border-radius: var(--r-sm);
+  border: 1px solid var(--border); background: var(--bg);
+  font-size: 1rem; cursor: pointer; color: var(--text-2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all 0.2s;
+}
+.panel-close:hover { background: var(--red-light); color: var(--red); border-color: var(--red); }
+
+.panel-tabs {
+  display: flex; border-bottom: 1px solid var(--border);
+  flex-shrink: 0; overflow-x: auto; scrollbar-width: none;
+}
+.panel-tabs::-webkit-scrollbar { display: none; }
+
+.ptab {
+  padding: 0.75rem 1.2rem; border: none; background: none;
+  font-family: 'Cairo', sans-serif; font-size: 0.85rem; font-weight: 600;
+  color: var(--text-2); cursor: pointer; white-space: nowrap;
+  border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.ptab:hover { color: var(--text); background: var(--bg); }
+.ptab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.panel-body { flex: 1; overflow-y: auto; padding: 1.4rem; }
+
+/* ── VIDEO CARDS ── */
+.vid-section { margin-bottom: 2rem; }
+
+.vid-lang-hd {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 0.9rem;
+}
+.vid-lang-hd .flag { font-size: 1.2rem; }
+.vid-lang-hd .lbl { font-size: 0.88rem; font-weight: 800; }
+.vid-lang-hd .cnt {
+  font-size: 0.7rem; color: var(--text-3);
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--r-full); padding: 2px 8px;
+}
+
+.vid-list { display: flex; flex-direction: column; gap: 8px; }
+
+.vid-item {
+  display: flex; gap: 10px; align-items: center;
+  text-decoration: none; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 10px 12px;
+  transition: all 0.2s;
+}
+.vid-item:hover { background: var(--surface); border-color: #c8c2bb; box-shadow: var(--shadow-sm); }
+
+.vid-thumb {
+  width: 80px; height: 52px; border-radius: 6px;
+  object-fit: cover; flex-shrink: 0; background: var(--border);
+}
+
+.vid-info { flex: 1; min-width: 0; }
+.vid-title { font-size: 0.82rem; font-weight: 700; line-height: 1.4; margin-bottom: 3px; }
+.vid-ch { font-size: 0.72rem; color: var(--text-3); }
+
+.vid-play {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: #ff3b30; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; flex-shrink: 0; transition: transform 0.2s;
+}
+.vid-item:hover .vid-play { transform: scale(1.15); }
+
+/* ── SUMMARY ── */
+.summary-box {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 1.2rem;
+  line-height: 1.9;
+}
+
+.sum-sec { margin-bottom: 1.3rem; }
+.sum-sec:last-child { margin-bottom: 0; }
+
+.sum-hd {
+  font-size: 0.82rem; font-weight: 800; color: var(--accent);
+  margin-bottom: 0.6rem; display: flex; align-items: center; gap: 6px;
+}
+
+.sum-text { font-size: 0.86rem; color: var(--text-2); }
+
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.chip {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-full); padding: 4px 12px;
+  font-size: 0.75rem; color: var(--text-2); font-weight: 600;
+}
+
+.chip.green { background: var(--accent-light); border-color: #b8ddc8; color: var(--accent); }
+.chip.blue { background: var(--blue-light); border-color: #b3cfe0; color: var(--blue); }
+
+/* ── BOOKS ── */
+.notice-box {
+  background: var(--accent-2-light); border: 1px solid #e8c07a;
+  border-radius: var(--r-sm); padding: 0.9rem 1rem;
+  font-size: 0.82rem; color: #7a4d0e; line-height: 1.7;
+  margin-bottom: 1.2rem;
+}
+
+.book-row {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 12px 14px;
+  margin-bottom: 8px; transition: all 0.2s;
+}
+.book-row:hover { background: var(--surface); box-shadow: var(--shadow-sm); }
+
+.book-em { font-size: 1.6rem; flex-shrink: 0; }
+.book-info { flex: 1; min-width: 0; }
+.book-nm { font-size: 0.84rem; font-weight: 700; margin-bottom: 2px; }
+.book-hint { font-size: 0.72rem; color: var(--text-3); }
+
+.upload-btn {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 6px 14px;
+  font-family: 'Cairo', sans-serif; font-size: 0.76rem; font-weight: 700;
+  cursor: pointer; color: var(--accent-2); transition: all 0.2s; flex-shrink: 0;
+}
+.upload-btn:hover { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
+
+.upload-zone {
+  border: 1.5px dashed var(--border); border-radius: var(--r);
+  padding: 1.5rem; text-align: center; margin-top: 1rem;
+  transition: all 0.2s; cursor: pointer;
+}
+.upload-zone:hover { border-color: var(--accent); background: var(--accent-light); }
+.upload-zone .uz-icon { font-size: 2rem; margin-bottom: 6px; }
+.upload-zone .uz-title { font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+.upload-zone .uz-sub { font-size: 0.76rem; color: var(--text-3); }
+
+/* ── DISCLAIMER ── */
+.disclaimer {
+  background: var(--red-light); border: 1px solid #f5c6c2;
+  border-radius: var(--r); padding: 1.2rem 1.4rem;
+  margin-top: 3rem;
+}
+.disc-title { font-size: 0.85rem; font-weight: 800; color: var(--red); margin-bottom: 0.5rem; }
+.disc-text { font-size: 0.82rem; color: #7a2b24; line-height: 1.8; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--surface); border-top: 1px solid var(--border);
+  padding: 1.4rem clamp(1rem,4vw,2.5rem);
+  text-align: center;
+  font-size: 0.78rem; color: var(--text-3);
+  line-height: 1.8;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .nav-sub, .nav-sep { display: none; }
+  .hero h1 { font-size: 1.7rem; }
+  .subjects-grid { grid-template-columns: 1fr; }
+  .panel { width: 100vw; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="nav-logo">HU<br>AH</div>
+    <span class="nav-name">BIAS Hub</span>
+  </a>
+  <div class="nav-sep"></div>
+  <span class="nav-sub">Level 2 · G1 · جامعة حلوان الأهلية</span>
+  <div class="nav-right">
+    <a class="nav-link" href="#subjects">المواد</a>
+    <a class="nav-link" href="#schedule">الجدول</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label"><span></span> Level 2 · Group 1 · BIAS</div>
+  <h1>مواد الترم في<br><em>مكان واحد</em></h1>
+  <p class="hero-desc">ملخصات، فيديوهات شرح عربي وإنجليزي، وكتب المنهج لكل مواد Level 2 G1</p>
+  <div class="stats-row">
+    <div class="stat-item"><div class="stat-n">7</div><div class="stat-l">مادة</div></div>
+    <div class="stat-item"><div class="stat-n">42+</div><div class="stat-l">فيديو شرح</div></div>
+    <div class="stat-item"><div class="stat-n">3</div><div class="stat-l">أيام دراسة</div></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SUBJECTS -->
+  <div class="sec-hd" id="subjects">
+    <h2>📚 المواد الدراسية</h2>
+    <div class="sec-line"></div>
+    <span class="sec-tag">اضغط عشان تفتح</span>
+  </div>
+
+  <div class="subjects-grid" id="subjectsGrid"></div>
+
+  <!-- SCHEDULE -->
+  <div class="sec-hd" id="schedule">
+    <h2>📅 الجدول الأسبوعي</h2>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="schedule-wrap">
+    <table class="sched">
+      <thead>
+        <tr>
+          <th>اليوم</th>
+          <th>8–9</th>
+          <th>9–10</th>
+          <th>10–11</th>
+          <th>11–12</th>
+          <th>12–1</th>
+          <th>1–2</th>
+          <th>2–3</th>
+          <th>3–4</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="day">السبت</td>
+          <td colspan="2">
+            <span class="sl"><span class="sl-sub">📊 Applied Regression Models</span><br><span class="sl-dr">د. إبراهيم حسن · B4</span></span>
+          </td>
+          <td></td><td></td>
+          <td>
+            <span class="sl"><span class="sl-sub">💡 Innovation</span><br><span class="sl-dr">د. نورالدين · C4</span></span>
+          </td>
+          <td></td>
+          <td colspan="2">
+            <span class="sl"><span class="sl-sub">📈 Business Analytics</span><br><span class="sl-dr">د. ياسر الجداوي · B6</span></span>
+          </td>
+        </tr>
+        <tr>
+          <td class="day">الأحد</td>
+          <td>
+            <span class="sl gold"><span class="sl-sub">🗄️ Advanced DB</span><br><span class="sl-dr">TA Basma · C4</span></span>
+          </td>
+          <td>
+            <span class="sl gold"><span class="sl-sub">💻 Programming L2</span><br><span class="sl-dr">TA Basma · C4</span></span>
+          </td>
+          <td></td><td></td>
+          <td colspan="2">
+            <span class="sl"><span class="sl-sub">🏗️ System Analysis</span><br><span class="sl-dr">د. منة إبراهيم · Hall 4</span></span>
+          </td>
+          <td colspan="2">
+            <span class="sl"><span class="sl-sub">🧠 Critical Thinking</span><br><span class="sl-dr">د. سحر سعيد · C4</span></span>
+          </td>
+        </tr>
+        <tr>
+          <td class="day">الخميس</td>
+          <td colspan="2">
+            <span class="sl"><span class="sl-sub">🗄️ Advanced Databases</span><br><span class="sl-dr">د. منة ممدوح · B3</span></span>
+          </td>
+          <td></td>
+          <td colspan="2">
+            <span class="sl"><span class="sl-sub">💻 Programming L2</span><br><span class="sl-dr">د. إنجي يحيى · C1</span></span>
+          </td>
+          <td>
+            <span class="sl gold"><span class="sl-sub">📊 Regression</span><br><span class="sl-dr">TA Nada · B4</span></span>
+          </td>
+          <td>
+            <span class="sl gold"><span class="sl-sub">📈 Analytics</span><br><span class="sl-dr">TA Rashad · B4</span></span>
+          </td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    <div class="disc-title">⚠️ تنبيه مهم</div>
+    <p class="disc-text">
+      هذا الموقع <strong>غير رسمي وغير تابع لجامعة حلوان الأهلية</strong>. تم إنشاؤه بواسطة طالب لمساعدة زملائه فقط ولا يمثل الجامعة بأي شكل.
+      الموقع ليس مسؤولاً عن أي محتوى رسمي. الفيديوهات من YouTube ولا نملك حقوقها. للمحتوى الرسمي راجع موقع الجامعة.
+    </p>
+  </div>
+
+</div><!-- /main -->
+
+<!-- FOOTER -->
+<footer>
+  <strong>BIAS Hub</strong> · Level 2 G1 · جامعة حلوان الأهلية<br>
+  صُنع بـ ❤️ من طالب · هذا الموقع غير رسمي ومش مسؤول عن أي حاجة تابعة للجامعة
+</footer>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closePanel()"></div>
+
+<!-- SIDE PANEL -->
+<div class="panel" id="panel">
+  <div class="panel-head">
+    <div class="panel-icon" id="pIcon">📚</div>
+    <div class="panel-head-info">
+      <div class="panel-title" id="pTitle">–</div>
+      <div class="panel-sub" id="pSub">–</div>
+    </div>
+    <button class="panel-close" onclick="closePanel()">✕</button>
+  </div>
+  <div class="panel-tabs">
+    <button class="ptab active" onclick="showTab(this,'t-vids')">🎬 فيديوهات</button>
+    <button class="ptab" onclick="showTab(this,'t-sum')">📝 ملخص</button>
+    <button class="ptab" onclick="showTab(this,'t-books')">📖 كتب</button>
+  </div>
+  <div class="panel-body">
+    <div id="t-vids"></div>
+    <div id="t-sum" style="display:none"></div>
+    <div id="t-books" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+/* ─── DATA ─── */
+const DATA = [
+  {
+    id:'sta208', code:'STA208', icon:'📊',
+    nameAr:'نماذج الانحدار التطبيقية',
+    nameEn:'Applied Regression Models',
+    dr:'د. إبراهيم حسن', days:'السبت · الخميس',
+    color:'#2c6e49', icBg:'#e8f4ed',
+    summary:{
+      overview:'مادة إحصائية تدرس نماذج رياضية للتنبؤ بالعلاقات بين المتغيرات وتحليل البيانات الحقيقية.',
+      topics:['الانحدار الخطي البسيط','الانحدار المتعدد Multiple Regression','اختبارات الفروض الإحصائية','تحليل التباين ANOVA','معامل التحديد R²','تشخيص مشكلات النموذج','الانحدار اللوجيستي'],
+      tools:['SPSS','R','Excel','Python'],
+      outcome:'هتقدر تبني نماذج تنبؤية، تحلل بيانات حقيقية، وتفسر النتائج الإحصائية.'
+    },
+    videos:{
+      ar:[
+        {t:'مقدمة في الانحدار الخطي البسيط',ch:'إحصاء عربي',id:'vjWkrZJFaAs'},
+        {t:'الانحدار الخطي المتعدد شرح كامل',ch:'Ahmed Statistics',id:'Pt5Kj3RTFPE'},
+        {t:'ANOVA تحليل التباين بالتفصيل',ch:'إحصاء بسيط',id:'dHeTmWFxIxk'},
+      ],
+      en:[
+        {t:'Simple Linear Regression – Full Tutorial',ch:'StatQuest with Josh Starmer',id:'nk2CQITm_eo'},
+        {t:'Multiple Regression Analysis',ch:'Brandon Foltz',id:'MnfjFn0_pxo'},
+        {t:'Regression in R – Complete Guide',ch:'DataCamp',id:'u1cc1r_Y7M0'},
+      ]
+    },
+    books:['Applied Linear Statistical Models – Kutner et al.','Introduction to Linear Regression – Montgomery','الإحصاء التطبيقي – د. أحمد السيد']
+  },
+  {
+    id:'bis212', code:'BIS212', icon:'🗄️',
+    nameAr:'قواعد البيانات المتقدمة',
+    nameEn:'Advanced Databases',
+    dr:'د. منة ممدوح', days:'الأحد · الخميس',
+    color:'#5b3fa5', icBg:'#f0ecfb',
+    summary:{
+      overview:'مادة تتناول مفاهيم متقدمة في تصميم وإدارة قواعد البيانات العلائقية مع تطبيقات عملية.',
+      topics:['مراجعة SQL المتقدمة','Stored Procedures & Functions','Triggers','Transactions & ACID','Concurrency Control','Query Optimization','Database Security','مقدمة NoSQL'],
+      tools:['Oracle','MySQL','SQL Server','PostgreSQL'],
+      outcome:'هتقدر تصمم وتدير قواعد بيانات ضخمة، تكتب استعلامات معقدة، وتحسن أداء النظام.'
+    },
+    videos:{
+      ar:[
+        {t:'Stored Procedures في SQL شرح كامل',ch:'أحمد كود',id:'R_7s7VpxMws'},
+        {t:'Transactions والـ ACID Properties',ch:'كود عربي',id:'PzJMJlPEbL4'},
+        {t:'قواعد بيانات متقدمة MySQL كامل',ch:'التقنية العربية',id:'7S_tz1z_5bA'},
+      ],
+      en:[
+        {t:'Advanced SQL – Full Course',ch:'freeCodeCamp.org',id:'HXV3zeQKqGY'},
+        {t:'Database Normalization Complete Guide',ch:'Caleb Curry',id:'UrYLYV7WSHM'},
+        {t:'SQL Transactions and ACID',ch:'techTFQ',id:'UNv9yGAA3Zw'},
+      ]
+    },
+    books:['Database System Concepts – Silberschatz','Fundamentals of Database Systems – Elmasri','SQL in 10 Minutes – Ben Forta']
+  },
+  {
+    id:'bis211', code:'BIS211', icon:'💻',
+    nameAr:'لغة البرمجة 2',
+    nameEn:'Programming Language 2',
+    dr:'د. إنجي يحيى', days:'الأحد · الخميس',
+    color:'#1e5f8e', icBg:'#e8f0f7',
+    summary:{
+      overview:'مادة تركز على البرمجة الكائنية التوجه المتقدمة وهياكل البيانات وتطوير تطبيقات كاملة بـ Java.',
+      topics:['OOP المتقدم','Inheritance & Polymorphism','Abstract Classes & Interfaces','Collections Framework','Exception Handling','File I/O','Generics','Design Patterns'],
+      tools:['Java','IntelliJ IDEA','Eclipse','Maven'],
+      outcome:'هتقدر تبني تطبيقات كاملة بـ Java بمفاهيم متقدمة وهياكل بيانات فعالة.'
+    },
+    videos:{
+      ar:[
+        {t:'Java OOP – الوراثة والتعددية بالعربي',ch:'Elzero Web School',id:'tmLlzVVjhRk'},
+        {t:'Java Collections Framework عربي',ch:'محمد العدل',id:'hfJGWe8LVGE'},
+        {t:'Exception Handling في Java',ch:'كود بلس',id:'W-N2ltgU-X0'},
+      ],
+      en:[
+        {t:'Java OOP Complete Course',ch:'Amigoscode',id:'PgqRkHuyOic'},
+        {t:'Java Data Structures and Algorithms',ch:'freeCodeCamp.org',id:'BBpAmxU_NQo'},
+        {t:'Java Collections Framework',ch:'Telusko',id:'ES0XDiGFKkk'},
+      ]
+    },
+    books:['Head First Java – Kathy Sierra','Java: The Complete Reference – Schildt','Effective Java – Joshua Bloch']
+  },
+  {
+    id:'bis210', code:'BIS210', icon:'🏗️',
+    nameAr:'تحليل وتصميم النظم 2',
+    nameEn:'System Analysis & Design 2',
+    dr:'د. منة إبراهيم', days:'الأحد',
+    color:'#b45309', icBg:'#fdf3e3',
+    summary:{
+      overview:'مادة تتناول منهجيات تحليل وتصميم الأنظمة المعلوماتية باستخدام UML وأساليب التطوير الحديثة.',
+      topics:['مراجعة SDLC','Use Case Diagrams','Sequence Diagrams','Class Diagrams','Activity Diagrams','Agile & Scrum','System Testing','Implementation Planning'],
+      tools:['Draw.io','Lucidchart','Enterprise Architect','StarUML'],
+      outcome:'هتقدر تحلل متطلبات أي نظام، ترسم مخططاته بـ UML، وتصمم معماريته بطريقة احترافية.'
+    },
+    videos:{
+      ar:[
+        {t:'UML كامل بالعربي للمبتدئين',ch:'أكاديمية حسوب',id:'WnMQ8HlmeXc'},
+        {t:'Agile و Scrum شرح عربي',ch:'كود برو',id:'Z9QbYZh1YXY'},
+        {t:'تحليل النظم System Analysis',ch:'تقنية عربية',id:'pf5_vC8MZpA'},
+      ],
+      en:[
+        {t:'UML Diagrams Full Course',ch:'Lucidchart',id:'WnMQ8HlmeXc'},
+        {t:'Systems Analysis and Design',ch:'Professor Sluiter',id:'VuKkFaKKniY'},
+        {t:'Agile Project Management',ch:'Google',id:'0bDg7XnMFNI'},
+      ]
+    },
+    books:['Systems Analysis and Design – Shelly Rosenblatt','Object-Oriented Systems Analysis – Dennis Wixom','Software Engineering – Ian Sommerville']
+  },
+  {
+    id:'bis209', code:'BIS209', icon:'📈',
+    nameAr:'مقدمة في تحليلات الأعمال',
+    nameEn:'Introduction to Business Analytics',
+    dr:'د. ياسر الجداوي', days:'السبت · الخميس',
+    color:'#c05621', icBg:'#fff3ec',
+    summary:{
+      overview:'مادة تجمع الإحصاء والتقنية لتحليل بيانات الأعمال واستخراج رؤى تدعم اتخاذ القرار التجاري.',
+      topics:['Descriptive Analytics','Predictive Analytics','Prescriptive Analytics','Data Visualization','Business Intelligence','Data Mining Basics','Decision Making Models'],
+      tools:['Power BI','Tableau','Excel','Python Pandas'],
+      outcome:'هتقدر تستخدم أدوات BI وترسم لوحات بيانات تفاعلية وتحلل بيانات الأعمال الحقيقية.'
+    },
+    videos:{
+      ar:[
+        {t:'Power BI كامل للمبتدئين عربي',ch:'تقنيات العرب',id:'TmhQCQr_l7w'},
+        {t:'Business Analytics بالعربي',ch:'علم البيانات',id:'3jTGVBBfH1c'},
+        {t:'Data Visualization بالعربي',ch:'كود بيانات',id:'ZxYOEwM6Wbk'},
+      ],
+      en:[
+        {t:'Business Analytics Full Course',ch:'Simplilearn',id:'xNcqMqDMGcQ'},
+        {t:'Power BI Complete Guide 2024',ch:'Guy in a Cube',id:'AGrl-H87pRU'},
+        {t:'Introduction to Business Intelligence',ch:'IBM Technology',id:'hSZhBKBLJMk'},
+      ]
+    },
+    books:['Business Analytics – Camm, Cochran & Fry','Data Analytics for Business – Cooper & Schindler','Microsoft Power BI – Ferrari & Russo']
+  },
+  {
+    id:'uni0105', code:'UNI0105', icon:'🧠',
+    nameAr:'التفكير النقدي',
+    nameEn:'Critical Thinking',
+    dr:'د. سحر سعيد', days:'الأحد',
+    color:'#9d174d', icBg:'#fdf2f8',
+    summary:{
+      overview:'مادة تنمي مهارات التحليل المنطقي واتخاذ القرار الصحيح وتجنب الأخطاء في التفكير.',
+      topics:['أساسيات التفكير النقدي','المنطق الاستنتاجي والاستقرائي','تحليل الحجج والأدلة','المغالطات المنطقية Fallacies','Problem Solving','Design Thinking','اتخاذ القرار'],
+      tools:['Mind Mapping','Decision Trees','SWOT Analysis','Brainstorming'],
+      outcome:'هتقدر تحلل أي موقف بموضوعية وتتخذ قرارات مبنية على أدلة وتتجنب الأخطاء المنطقية.'
+    },
+    videos:{
+      ar:[
+        {t:'التفكير النقدي الدورة الكاملة',ch:'أكاديمية خان عربي',id:'dItUGF8GdTw'},
+        {t:'كيف تفكر بشكل صحيح؟',ch:'تيم عربي',id:'Rg_2MaorFX4'},
+        {t:'المغالطات المنطقية الشائعة',ch:'فكر جيد',id:'lECDXLR7-bQ'},
+      ],
+      en:[
+        {t:'Critical Thinking – Crash Course',ch:'CrashCourse',id:'Cum3k-Wglfw'},
+        {t:'Critical Thinking Full Course',ch:'Study Hall',id:'GNe2kzNkIaA'},
+        {t:'Logical Fallacies Explained',ch:'PBS Idea Channel',id:'ItOKCnvjPOo'},
+      ]
+    },
+    books:['Critical Thinking – Brooke Noel Moore','Thinking Fast and Slow – Daniel Kahneman','The Art of Thinking Clearly – Rolf Dobelli']
+  },
+  {
+    id:'uni0106', code:'UNI0106', icon:'🚀',
+    nameAr:'الابتكار وريادة الأعمال',
+    nameEn:'Innovation & Entrepreneurship',
+    dr:'د. نورالدين محمد', days:'السبت',
+    color:'#065f46', icBg:'#ecfdf5',
+    summary:{
+      overview:'مادة تجمع الإبداع وريادة الأعمال لتطوير أفكار مبتكرة وبناء مشاريع تجارية ناجحة.',
+      topics:['أساسيات الابتكار','Business Model Canvas','Lean Startup','دراسة السوق','التمويل والاستثمار','التسويق الرقمي','Pitch Deck'],
+      tools:['Business Model Canvas','Lean Canvas','Design Thinking','Figma'],
+      outcome:'هتقدر تطور فكرة لمشروع حقيقي، تبني نموذج أعمال، وتعمل Pitch احترافي.'
+    },
+    videos:{
+      ar:[
+        {t:'ريادة الأعمال دورة كاملة عربي',ch:'رواد عرب',id:'WT1SJG4MN3s'},
+        {t:'Business Model Canvas بالعربي',ch:'أعمال ذكية',id:'IP0cUBWTgpY'},
+        {t:'كيف تبدأ مشروعك الخاص؟',ch:'عالم التقنية',id:'GxJ0Es-EILA'},
+      ],
+      en:[
+        {t:'Entrepreneurship Full Course',ch:'Harvard Online',id:'Z4L_workMG0'},
+        {t:'How to Build a Startup',ch:'Udacity',id:'zVdfSM-KP8g'},
+        {t:'Innovation and Creativity',ch:'MIT OpenCourseWare',id:'yHyv1Mjg8Jg'},
+      ]
+    },
+    books:['Zero to One – Peter Thiel','The Lean Startup – Eric Ries','Business Model Generation – Osterwalder']
+  }
+];
+
+/* ─── RENDER CARDS ─── */
+function buildCards() {
+  const grid = document.getElementById('subjectsGrid');
+  grid.innerHTML = DATA.map(s => `
+    <div class="subj-card" style="--c:${s.color}">
+      <div class="subj-top">
+        <div class="subj-icon" style="background:${s.icBg}">${s.icon}</div>
+        <span class="subj-code">${s.code}</span>
+      </div>
+      <div class="subj-name">${s.nameAr}</div>
+      <div class="subj-en">${s.nameEn}</div>
+      <div class="subj-dr">👨‍🏫 ${s.dr} &nbsp;·&nbsp; 📅 ${s.days}</div>
+      <div class="subj-btns">
+        <button class="subj-btn green" onclick="openPanel('${s.id}','t-vids')">🎬 فيديوهات</button>
+        <button class="subj-btn" onclick="openPanel('${s.id}','t-sum')">📝 ملخص</button>
+        <button class="subj-btn gold" onclick="openPanel('${s.id}','t-books')">📖 كتب</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ─── PANEL OPEN ─── */
+let active = null;
+
+function openPanel(id, tab) {
+  active = DATA.find(s => s.id === id);
+  if (!active) return;
+
+  document.getElementById('pIcon').textContent = active.icon;
+  document.getElementById('pIcon').style.background = active.icBg;
+  document.getElementById('pTitle').textContent = active.nameAr;
+  document.getElementById('pSub').textContent = `${active.code} · ${active.nameEn}`;
+
+  fillVideos();
+  fillSummary();
+  fillBooks();
+
+  // reset tabs
+  document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+  ['t-vids','t-sum','t-books'].forEach(id => document.getElementById(id).style.display = 'none');
+
+  const map = {'t-vids':0,'t-sum':1,'t-books':2};
+  document.querySelectorAll('.ptab')[map[tab]].classList.add('active');
+  document.getElementById(tab).style.display = '';
+
+  document.getElementById('panel').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePanel() {
+  document.getElementById('panel').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function showTab(btn, tabId) {
+  document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+  ['t-vids','t-sum','t-books'].forEach(id => document.getElementById(id).style.display = 'none');
+  btn.classList.add('active');
+  document.getElementById(tabId).style.display = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+
+/* ─── FILL VIDEOS ─── */
+function fillVideos() {
+  const s = active;
+  const makeList = (arr) => arr.map(v => `
+    <a class="vid-item" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">
+      <img class="vid-thumb"
+           src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg"
+           alt="${v.t}"
+           onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'80\\' height=\\'52\\' style=\\'background:%23e8e4df\\'></svg>'">
+      <div class="vid-info">
+        <div class="vid-title">${v.t}</div>
+        <div class="vid-ch">📺 ${v.ch}</div>
+      </div>
+      <div class="vid-play">▶</div>
+    </a>
+  `).join('');
+
+  document.getElementById('t-vids').innerHTML = `
+    <div class="vid-section">
+      <div class="vid-lang-hd">
+        <span class="flag">🇪🇬</span>
+        <span class="lbl">شرح عربي</span>
+        <span class="cnt">${s.videos.ar.length} فيديو</span>
+      </div>
+      <div class="vid-list">${makeList(s.videos.ar)}</div>
+    </div>
+    <div class="vid-section">
+      <div class="vid-lang-hd">
+        <span class="flag">🇬🇧</span>
+        <span class="lbl">English Tutorials</span>
+        <span class="cnt">${s.videos.en.length} videos</span>
+      </div>
+      <div class="vid-list">${makeList(s.videos.en)}</div>
+    </div>
+  `;
+}
+
+/* ─── FILL SUMMARY ─── */
+function fillSummary() {
+  const sm = active.summary;
+  document.getElementById('t-sum').innerHTML = `
+    <div class="summary-box">
+      <div class="sum-sec">
+        <div class="sum-hd">📌 نبذة عن المادة</div>
+        <p class="sum-text">${sm.overview}</p>
+      </div>
+      <div class="sum-sec">
+        <div class="sum-hd">📚 المواضيع الرئيسية</div>
+        <div class="chips">
+          ${sm.topics.map(t => `<span class="chip green">${t}</span>`).join('')}
+        </div>
+      </div>
+      <div class="sum-sec">
+        <div class="sum-hd">🛠️ الأدوات</div>
+        <div class="chips">
+          ${sm.tools.map(t => `<span class="chip blue">${t}</span>`).join('')}
+        </div>
+      </div>
+      <div class="sum-sec">
+        <div class="sum-hd">🎯 ماذا ستتعلم؟</div>
+        <p class="sum-text">${sm.outcome}</p>
+      </div>
+    </div>
+  `;
+}
+
+/* ─── FILL BOOKS ─── */
+function fillBooks() {
+  const emojis = ['📕','📗','📘'];
+  document.getElementById('t-books').innerHTML = `
+    <div class="notice-box">
+      💡 <strong>ملاحظة:</strong> الكتب دي مراجع مقترحة. لو الجامعة نزّلت كتاب رسمي،
+      اضغط "رفع" عشان تساعد زملاؤك.
+    </div>
+    ${active.books.map((b, i) => `
+      <div class="book-row">
+        <div class="book-em">${emojis[i % 3]}</div>
+        <div class="book-info">
+          <div class="book-nm">${b}</div>
+          <div class="book-hint">كتاب مرجعي</div>
+        </div>
+        <button class="upload-btn" onclick="alertUpload()">📤 رفع</button>
+      </div>
+    `).join('')}
+    <div class="upload-zone" onclick="alertUpload()">
+      <div class="uz-icon">📤</div>
+      <div class="uz-title">أضف كتاب المادة</div>
+      <div class="uz-sub">ساعد زملاؤك برفع ملازم أو PDF من الدكتور</div>
+    </div>
+  `;
+}
+
+function alertUpload() {
+  alert('ميزة الرفع قريباً! 📚\n\nحالياً شارك الملف مع الطالب اللي عمل الموقع عشان يضيفه للكل.');
+}
+
+/* ─── INIT ─── */
+buildCards();
+</script>
+</body>
+</html>
